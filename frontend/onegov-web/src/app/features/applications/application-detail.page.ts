@@ -1,11 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ApplicationFormComponent } from './application-form.component';
 import { firstValueFrom } from 'rxjs';
 import { ApplicationDetail, ApplicationsApi } from '../../core/api/applications.api';
 import { DocumentItem, DocumentsApi } from '../../core/api/documents.api';
 import { errorKey, problemCode } from '../../core/auth/auth.utils';
 import { formatDualDate } from '../../core/format/dates';
+import { FormValues, buildPayload, fieldErrorsFrom, fieldValues, sameValues } from '../../core/forms/form-model';
 import { checkUpload, formatFileSize } from '../../core/format/files';
 import { I18nService } from '../../core/i18n/i18n.service';
 
@@ -17,7 +19,7 @@ const SAVES_FIRST = ['submit', 'provide_documents'];
 
 @Component({
   selector: 'app-application-detail',
-  imports: [RouterLink],
+  imports: [RouterLink, ApplicationFormComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a routerLink="/applications">&larr; {{ i18n.t('applications.nav') }}</a>
@@ -44,7 +46,22 @@ const SAVES_FIRST = ['submit', 'provide_documents'];
 
             <section class="card" aria-labelledby="form-heading">
               <h2 id="form-heading">{{ i18n.t('applications.formTitle') }}</h2>
-              @if (app.isEditable) {
+              @if (app.form; as definition) {
+                <app-application-form
+                  [form]="definition"
+                  [values]="values()"
+                  [errors]="fieldErrors()"
+                  [disabled]="!app.isEditable"
+                  (valueChange)="setValue($event.key, $event.value)"
+                />
+                @if (app.isEditable) {
+                  <button type="button" class="button" [disabled]="busy() || !dirty()" (click)="save()">
+                    {{ i18n.t('applications.save') }}
+                  </button>
+                } @else {
+                  <p class="hint">{{ i18n.t('applications.locked') }}</p>
+                }
+              } @else if (app.isEditable) {
                 <div class="form">
                   <div class="field">
                     <label for="details">{{ i18n.t('applications.detailsLabel') }}</label>
@@ -191,6 +208,9 @@ export class ApplicationDetailPage {
   protected readonly application = signal<ApplicationDetail | null>(null);
   protected readonly details = signal('');
   protected readonly savedDetails = signal('');
+  protected readonly values = signal<FormValues>({});
+  protected readonly savedValues = signal<FormValues>({});
+  protected readonly fieldErrors = signal<Record<string, string>>({});
   protected readonly note = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
@@ -200,7 +220,11 @@ export class ApplicationDetailPage {
   protected readonly docMessage = signal<string | null>(null);
   protected readonly docError = signal<string | null>(null);
 
-  protected readonly dirty = computed(() => this.details() !== this.savedDetails());
+  protected readonly dirty = computed(() =>
+    this.application()?.form
+      ? !sameValues(this.values(), this.savedValues())
+      : this.details() !== this.savedDetails(),
+  );
   protected readonly showNote = computed(() =>
     (this.application()?.availableTransitions ?? []).some((name) => STAFF_ACTIONS.includes(name)),
   );
@@ -295,6 +319,14 @@ export class ApplicationDetailPage {
     }
   }
 
+  protected setValue(key: string, value: unknown): void {
+    this.values.update((current) => ({ ...current, [key]: value }));
+    this.fieldErrors.update((current) => {
+      const { [key]: _removed, ...rest } = current;
+      return rest;
+    });
+  }
+
   protected async save(): Promise<void> {
     if (this.busy()) {
       return;
@@ -306,7 +338,7 @@ export class ApplicationDetailPage {
       await this.persistDetails();
       this.message.set(this.i18n.t('applications.saved'));
     } catch (error) {
-      this.error.set(this.i18n.t(errorKey(problemCode(error))));
+      this.showError(error);
     } finally {
       this.busy.set(false);
     }
@@ -328,7 +360,7 @@ export class ApplicationDetailPage {
       this.adopt(await firstValueFrom(this.api.transition(current.id, name, this.note().trim() || null)));
       this.note.set('');
     } catch (error) {
-      this.error.set(this.i18n.t(errorKey(problemCode(error))));
+      this.showError(error);
     } finally {
       this.busy.set(false);
     }
@@ -346,6 +378,10 @@ export class ApplicationDetailPage {
   private async persistDetails(): Promise<void> {
     const current = this.application();
     if (!current) {
+      return;
+    }
+    if (current.form) {
+      this.adopt(await firstValueFrom(this.api.savePayload(current.id, buildPayload(current.form, this.values()))));
       return;
     }
     this.adopt(await firstValueFrom(this.api.savePayload(current.id, { ...current.payload, details: this.details() })));
@@ -370,5 +406,22 @@ export class ApplicationDetailPage {
     const text = typeof details === 'string' ? details : '';
     this.details.set(text);
     this.savedDetails.set(text);
+    if (detail.form) {
+      const known = fieldValues(detail.form, detail.payload);
+      this.values.set(known);
+      this.savedValues.set(known);
+    }
+    this.fieldErrors.set({});
+  }
+
+  /** Shows a failed request: the fields it names when it is a form problem, otherwise its general message. */
+  private showError(error: unknown): void {
+    const fields = fieldErrorsFrom(error);
+    this.fieldErrors.set(fields);
+    this.error.set(
+      Object.keys(fields).length > 0
+        ? this.i18n.t('forms.fixErrors')
+        : this.i18n.t(errorKey(problemCode(error))),
+    );
   }
 }

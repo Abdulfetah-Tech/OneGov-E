@@ -229,4 +229,24 @@
     "added": "ሰነዱ ተጨምሯል።",
     "removed": "ሰነዱ ተወግዷል።"
   }
+,
+  "forms": {
+    "required": "ያስፈልጋል",
+    "choose": "— ይምረጡ —",
+    "fixErrors": "እባክዎ ምልክት የተደረገባቸውን መስኮች ይፈትሹ።",
+    "ethiopianDate": "የኢትዮጵያ ቀን",
+    "error": {
+      "required": "ይህ መስክ ያስፈልጋል።",
+      "too_long": "በጣም ረጅም ነው። ገደቡ",
+      "pattern": "ቅርጸቱ ትክክል አይደለም።",
+      "invalid_type": "ዋጋው ትክክል አይደለም።",
+      "invalid_choice": "ከአማራጮቹ አንዱን ይምረጡ።",
+      "below_min": "ቢያንስ መሆን አለበት",
+      "above_max": "ቢበዛ መሆን አለበት",
+      "invalid_date": "ትክክለኛ ቀን ያስገቡ።",
+      "not_in_past": "ቀኑ ያለፈ መሆን አለበት።",
+      "unknown_field": "ይህ መስክ የቅጹ አካል አይደለም።",
+      "invalid_payload": "የቅጹ መረጃ ትክክል አይደለም።"
+    }
+  }
 }

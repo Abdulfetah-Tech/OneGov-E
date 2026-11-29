@@ -400,3 +400,24 @@ textarea {
     margin-bottom: 0.5rem;
   }
 }
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: #7a1212;
+  font-size: 0.9rem;
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b42318;
+}
+
+.required {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

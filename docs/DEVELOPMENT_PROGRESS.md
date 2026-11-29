@@ -56,6 +56,11 @@ with the fields named (`errors` in the problem response). An application remembe
 tax filing and ID renewal use SAMPLE rules, not official ones. Needs a migration (`form_version` on applications):
 `dotnet ef migrations add ApplicationFormVersion ...`. Existing integration tests now fill in a valid form before submitting.
 
+Phase 5a backend verified (144 domain and 90 integration tests). Browser side written, not yet run: the application page draws the
+service's form from its definition (text, long text, number, date with the Ethiopian date shown beneath, choice, yes/no), shows which
+fields are required (including conditional ones), marks the fields the server refused with a message each, and shows the form read-only
+once the application is locked. Applications without a form keep the old free-text box.
+
 ## Phase 4c: document upload (written, not yet compiled)
 `/api/v1/applications/{id}/documents`: upload (multipart field `file`), list, download, delete. PDF, PNG and JPEG only, recognised by their
 first bytes rather than the name or the type the browser claims; at most 5 MB each and 10 per application; names are sanitised

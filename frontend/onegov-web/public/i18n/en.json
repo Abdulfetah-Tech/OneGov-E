@@ -229,4 +229,24 @@
     "added": "Document added.",
     "removed": "Document removed."
   }
+,
+  "forms": {
+    "required": "required",
+    "choose": "— choose —",
+    "fixErrors": "Please check the highlighted fields.",
+    "ethiopianDate": "Ethiopian date",
+    "error": {
+      "required": "This field is required.",
+      "too_long": "Too long. The limit is",
+      "pattern": "The format is not valid.",
+      "invalid_type": "The value is not valid.",
+      "invalid_choice": "Choose one of the options.",
+      "below_min": "Must be at least",
+      "above_max": "Must be at most",
+      "invalid_date": "Enter a valid date.",
+      "not_in_past": "The date must be in the past.",
+      "unknown_field": "This field is not part of the form.",
+      "invalid_payload": "The form data is not valid."
+    }
+  }
 }

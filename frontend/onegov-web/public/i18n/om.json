@@ -229,4 +229,24 @@
     "added": "Sanadni dabalameera.",
     "removed": "Sanadni haqameera."
   }
+,
+  "forms": {
+    "required": "barbaachisaa",
+    "choose": "— filadhu —",
+    "fixErrors": "Maaloo kutaalee mallattoo qaban ilaalaa.",
+    "ethiopianDate": "Guyyaa Itoophiyaa",
+    "error": {
+      "required": "Kutaan kun barbaachisaa dha.",
+      "too_long": "Baay'ee dheeraa dha. Daangaan",
+      "pattern": "Bifni sirrii miti.",
+      "invalid_type": "Gatiin sirrii miti.",
+      "invalid_choice": "Filannoowwan keessaa tokko filadhu.",
+      "below_min": "Yoo xiqqaate",
+      "above_max": "Yoo baay'atte",
+      "invalid_date": "Guyyaa sirrii galchi.",
+      "not_in_past": "Guyyaan kun darbe ta'uu qaba.",
+      "unknown_field": "Kutaan kun kutaa unkaa miti.",
+      "invalid_payload": "Odeeffannoon unkaa sirrii miti."
+    }
+  }
 }

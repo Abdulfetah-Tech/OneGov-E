@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { FormDefinition } from '../forms/form-model';
 import { API_BASE, Paged } from './services.api';
 
 export interface ApplicationSummary {
@@ -26,6 +27,7 @@ export interface ApplicationDetail extends ApplicationSummary {
   isEditable: boolean;
   availableTransitions: string[];
   history: HistoryEntry[];
+  form: FormDefinition | null;
 }
 
 export interface ListApplicationsParams {
