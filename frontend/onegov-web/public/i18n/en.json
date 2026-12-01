@@ -249,4 +249,27 @@
       "invalid_payload": "The form data is not valid."
     }
   }
+,
+  "staff": {
+    "nav": "Workbench",
+    "title": "Staff workbench",
+    "open": "Open queue",
+    "all": "All applications",
+    "empty": "Nothing is waiting.",
+    "accountLink": "Go to my account",
+    "sort": "Sort",
+    "newest": "Newest first",
+    "oldest": "Oldest first",
+    "waiting": "Waiting",
+    "days": "days",
+    "today": "today",
+    "mfaOffNotice": "You signed in without two-step verification, so no applications are shown. Set up two-step verification on your account page, then sign in again with a code.",
+    "mfaEnabledNotice": "You signed in without a code, so no applications are shown. Sign out and sign in again with your authenticator code.",
+    "queue": {
+      "submitted": "Waiting for review",
+      "under_review": "Under review",
+      "documents_requested": "Waiting for documents",
+      "identity_verified": "Ready for decision"
+    }
+  }
 }

@@ -249,4 +249,27 @@
       "invalid_payload": "Odeeffannoon unkaa sirrii miti."
     }
   }
+,
+  "staff": {
+    "nav": "Gabatee hojjettootaa",
+    "title": "Gabatee hojii hojjettootaa",
+    "open": "Tarree bani",
+    "all": "Iyyannoowwan hunda",
+    "empty": "Wanti eegu hin jiru.",
+    "accountLink": "Gara akkaawuntii kootti deemi",
+    "sort": "Tartiiba",
+    "newest": "Kan haaraa duraan",
+    "oldest": "Kan dulloomaa duraan",
+    "waiting": "Turee",
+    "days": "guyyoota",
+    "today": "har'a",
+    "mfaOffNotice": "Mirkaneessa sadarkaa lamaa malee seentaniirtu, kanaaf iyyannoon hin mul'atu. Fuula akkaawuntii keessanitti mirkaneessa sadarkaa lama qopheessaa, itti aansuun koodiidhaan deebi'aa seenaa.",
+    "mfaEnabledNotice": "Koodii malee seentaniirtu, kanaaf iyyannoon hin mul'atu. Ba'aatii koodii appii mirkaneessituu keessaniitiin deebi'aa seenaa.",
+    "queue": {
+      "submitted": "Madaallii eegaa jira",
+      "under_review": "Madaalamaa jira",
+      "documents_requested": "Sanada eegaa jira",
+      "identity_verified": "Murtiif qophaa'eera"
+    }
+  }
 }

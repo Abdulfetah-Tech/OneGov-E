@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApplicationSummary, ApplicationsApi } from '../../core/api/applications.api';
-import { formatDualDate } from '../../core/format/dates';
+import { AuthService } from '../../core/auth/auth.service';
+import { daysSince, formatDualDate } from '../../core/format/dates';
 import { I18nService } from '../../core/i18n/i18n.service';
 
 const STATES = [
@@ -26,6 +27,11 @@ const PAGE_SIZE = 10;
     <h1>{{ i18n.t('applications.title') }}</h1>
 
     <div class="filters">
+      <label for="sort-order">{{ i18n.t('staff.sort') }}</label>
+      <select id="sort-order" (change)="setSort($any($event.target).value)">
+        <option value="newest" [selected]="sortOrder() === 'newest'">{{ i18n.t('staff.newest') }}</option>
+        <option value="oldest" [selected]="sortOrder() === 'oldest'">{{ i18n.t('staff.oldest') }}</option>
+      </select>
       <label for="state-filter">{{ i18n.t('applications.filterState') }}</label>
       <select id="state-filter" (change)="setState($any($event.target).value)">
         <option value="" [selected]="stateFilter() === ''">{{ i18n.t('applications.allStates') }}</option>
@@ -61,6 +67,9 @@ const PAGE_SIZE = 10;
                 <p class="meta">
                   <strong>{{ i18n.t('applications.service') }}:</strong> {{ item.serviceCode }}<br />
                   <strong>{{ i18n.t('applications.updated') }}:</strong> {{ date(item.updatedAt) }}
+                  @if (isStaff() && waits(item.state)) {
+                    <br /><strong>{{ i18n.t('staff.waiting') }}:</strong> {{ waiting(item.updatedAt) }}
+                  }
                 </p>
               </li>
             }
@@ -85,7 +94,15 @@ const PAGE_SIZE = 10;
 export class ApplicationsListPage implements OnInit {
   private readonly api = inject(ApplicationsApi);
   protected readonly i18n = inject(I18nService);
+  protected readonly auth = inject(AuthService);
   protected readonly states = STATES;
+
+  /** Bound from ?state= and ?sort= in the address, so the workbench can link straight to a queue. */
+  readonly state = input<string | undefined>();
+  readonly sort = input<string | undefined>();
+
+  protected readonly isStaff = computed(() => this.auth.hasPermission('application:read_agency'));
+  protected readonly sortOrder = signal<'newest' | 'oldest'>('newest');
 
   protected readonly status = signal<'loading' | 'ready' | 'error'>('loading');
   protected readonly items = signal<ApplicationSummary[]>([]);
@@ -94,7 +111,27 @@ export class ApplicationsListPage implements OnInit {
   protected readonly stateFilter = signal('');
 
   ngOnInit(): void {
+    this.stateFilter.set(STATES.includes(this.state() as (typeof STATES)[number]) ? (this.state() as string) : '');
+    // Staff work the longest-waiting cases first, unless the address says otherwise.
+    const requested = this.sort();
+    this.sortOrder.set(requested === 'newest' || requested === 'oldest' ? requested : this.isStaff() ? 'oldest' : 'newest');
     void this.load();
+  }
+
+  protected setSort(value: string): void {
+    this.sortOrder.set(value === 'oldest' ? 'oldest' : 'newest');
+    this.page.set(1);
+    void this.load();
+  }
+
+  /** Only cases still waiting on someone show how long they have waited. */
+  protected waits(state: string): boolean {
+    return ['submitted', 'under_review', 'documents_requested', 'identity_verified'].includes(state);
+  }
+
+  protected waiting(iso: string): string {
+    const days = daysSince(iso, new Date());
+    return days === 0 ? this.i18n.t('staff.today') : `${days} ${this.i18n.t('staff.days')}`;
   }
 
   protected setState(value: string): void {
@@ -116,7 +153,7 @@ export class ApplicationsListPage implements OnInit {
     this.status.set('loading');
     try {
       const result = await firstValueFrom(
-        this.api.list({ state: this.stateFilter(), page: this.page(), pageSize: PAGE_SIZE }),
+        this.api.list({ state: this.stateFilter(), page: this.page(), pageSize: PAGE_SIZE, sort: this.sortOrder() }),
       );
       this.items.set(result.items);
       this.totalPages.set(Math.max(1, result.totalPages));

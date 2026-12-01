@@ -34,6 +34,12 @@ export interface ListApplicationsParams {
   state: string;
   page: number;
   pageSize: number;
+  sort: 'newest' | 'oldest';
+}
+
+export interface StateCount {
+  state: string;
+  count: number;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -41,11 +47,15 @@ export class ApplicationsApi {
   private readonly http = inject(HttpClient);
 
   list(query: ListApplicationsParams): Observable<Paged<ApplicationSummary>> {
-    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize);
+    let params = new HttpParams().set('page', query.page).set('pageSize', query.pageSize).set('sort', query.sort);
     if (query.state) {
       params = params.set('state', query.state);
     }
     return this.http.get<Paged<ApplicationSummary>>(`${API_BASE}/applications`, { params });
+  }
+
+  summary(): Observable<StateCount[]> {
+    return this.http.get<StateCount[]>(`${API_BASE}/applications/summary`);
   }
 
   get(id: string): Observable<ApplicationDetail> {

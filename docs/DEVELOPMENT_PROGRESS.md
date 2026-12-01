@@ -66,6 +66,10 @@ once the application is locked. Applications without a form keep the old free-te
 a second factor). The list accepts `sort=oldest|newest` by the time of the last change, so staff can work the longest-waiting first.
 `/api/v1/me` now says whether this sign-in used a second factor (`mfaSession`). No migration needed.
 
+Browser side of the workbench (written, not yet run): a Workbench link for staff, a page with a card per queue (waiting for review, under
+review, waiting for documents, ready for decision) with counts, a notice explaining why the queue is empty when the sign-in had no second
+factor, and the application list with a sort choice (oldest first by default for staff) and how long each case has waited.
+
 ## Phase 4c: document upload (written, not yet compiled)
 `/api/v1/applications/{id}/documents`: upload (multipart field `file`), list, download, delete. PDF, PNG and JPEG only, recognised by their
 first bytes rather than the name or the type the browser claims; at most 5 MB each and 10 per application; names are sanitised

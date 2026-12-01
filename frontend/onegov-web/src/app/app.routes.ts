@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth/auth.guard';
+import { permissionGuard } from './core/auth/permission.guard';
 import { ShellComponent } from './layout/shell.component';
 
 export const routes: Routes = [
@@ -35,6 +36,11 @@ export const routes: Routes = [
         path: 'auth/national-id/callback',
         loadComponent: () =>
           import('./features/auth/national-id-callback.page').then((m) => m.NationalIdCallbackPage),
+      },
+      {
+        path: 'staff',
+        canActivate: [permissionGuard('application:read_agency')],
+        loadComponent: () => import('./features/staff/workbench.page').then((m) => m.WorkbenchPage),
       },
       {
         path: 'applications',

@@ -1,8 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { formatDualDate } from './dates';
+import { daysSince, formatDualDate } from './dates';
 
 const t = (key: string): string =>
   ({ 'calendar.month.3': 'Hidar', 'calendar.era': 'E.C.' })[key] ?? key;
+
+describe('daysSince', () => {
+  it('counts whole days and never goes below zero', () => {
+    const now = new Date('2026-11-30T12:00:00Z');
+
+    expect(daysSince('2026-11-30T08:00:00Z', now)).toBe(0);
+    expect(daysSince('2026-11-29T11:00:00Z', now)).toBe(1);
+    expect(daysSince('2026-11-20T12:00:00Z', now)).toBe(10);
+    expect(daysSince('2026-12-05T12:00:00Z', now)).toBe(0);
+  });
+});
 
 describe('formatDualDate', () => {
   it('shows the Ethiopian date first and the Gregorian date after it', () => {

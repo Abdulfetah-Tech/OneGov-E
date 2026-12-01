@@ -15,6 +15,8 @@ export interface UserProfile {
   permissions: string[];
   mfaEnabled: boolean;
   agencyId: string | null;
+  /** Whether this sign-in used a second factor. Staff need it before they can see applications. */
+  mfaSession: boolean;
 }
 
 export interface RegisterRequest {

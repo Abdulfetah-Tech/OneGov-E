@@ -24,6 +24,9 @@ import { NotificationsService } from '../core/notifications/notifications.servic
         @if (auth.isSignedIn()) {
           <a routerLink="/applications" routerLinkActive="active">{{ i18n.t('applications.nav') }}</a>
         }
+        @if (auth.hasPermission('application:read_agency')) {
+          <a routerLink="/staff" routerLinkActive="active">{{ i18n.t('staff.nav') }}</a>
+        }
       </nav>
 
       <div class="account-links">
