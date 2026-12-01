@@ -29,7 +29,8 @@ public sealed record UserProfileDto(
     IReadOnlyList<string> Roles,
     IReadOnlyList<string> Permissions,
     bool MfaEnabled,
-    Guid? AgencyId);
+    Guid? AgencyId,
+    bool MfaSession = false);
 
 public sealed record MfaEnrollmentDto(string SharedKey, string OtpAuthUri);
 

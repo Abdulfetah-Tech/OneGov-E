@@ -61,6 +61,11 @@ service's form from its definition (text, long text, number, date with the Ethio
 fields are required (including conditional ones), marks the fields the server refused with a message each, and shows the form read-only
 once the application is locked. Applications without a form keep the old free-text box.
 
+## Phase 6a: staff workbench backend (written, not yet compiled)
+`GET /api/v1/applications/summary` counts the caller's visible applications by state (for officers: their agency's queue; nothing without
+a second factor). The list accepts `sort=oldest|newest` by the time of the last change, so staff can work the longest-waiting first.
+`/api/v1/me` now says whether this sign-in used a second factor (`mfaSession`). No migration needed.
+
 ## Phase 4c: document upload (written, not yet compiled)
 `/api/v1/applications/{id}/documents`: upload (multipart field `file`), list, download, delete. PDF, PNG and JPEG only, recognised by their
 first bytes rather than the name or the type the browser claims; at most 5 MB each and 10 per application; names are sanitised

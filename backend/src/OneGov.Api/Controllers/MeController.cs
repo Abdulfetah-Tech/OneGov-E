@@ -25,6 +25,10 @@ public sealed class MeController(IAuthService auth) : ControllerBase
         }
 
         var result = await auth.GetProfileAsync(userId, cancellationToken);
-        return result.IsSuccess ? Ok(result.Value) : this.ToProblem(result.Error!);
+
+        // Whether THIS sign-in used a second factor, which staff need before they can see applications.
+        return result.IsSuccess
+            ? Ok(result.Value with { MfaSession = User.HasClaim("amr", "otp") })
+            : this.ToProblem(result.Error!);
     }
 }

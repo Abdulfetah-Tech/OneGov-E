@@ -14,6 +14,9 @@ public interface IApplicationService
 
     Task<Result<PagedResult<ApplicationSummaryDto>>> ListAsync(ListApplicationsQuery query, CancellationToken cancellationToken);
 
+    /// <summary>How many applications the caller can see in each state, for the staff workbench.</summary>
+    Task<IReadOnlyList<StateCountDto>> SummaryAsync(CancellationToken cancellationToken);
+
     Task<Result<ApplicationDetailDto>> GetAsync(Actor actor, Guid id, CancellationToken cancellationToken);
 
     Task<Result<ApplicationDetailDto>> UpdatePayloadAsync(

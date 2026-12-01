@@ -47,6 +47,12 @@ public sealed class ApplicationsController(IApplicationService applications) : C
         return result.IsSuccess ? Ok(result.Value) : this.ToProblem(result.Error!);
     }
 
+    /// <summary>How many applications the caller can see in each state.</summary>
+    [HttpGet("summary")]
+    [ProducesResponseType<IReadOnlyList<StateCountDto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Summary(CancellationToken cancellationToken) =>
+        Ok(await applications.SummaryAsync(cancellationToken));
+
     [HttpGet("{id:guid}")]
     [ProducesResponseType<ApplicationDetailDto>(StatusCodes.Status200OK)]
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]

@@ -21,7 +21,10 @@ public sealed record UpdatePayloadRequest(JsonElement Payload);
 
 public sealed record TransitionRequest(string Transition, string? Note = null);
 
-public sealed record ListApplicationsQuery(string? State = null, int Page = 1, int PageSize = 20);
+/// <param name="Sort">newest (default) or oldest, by the time of the last change. Staff work the oldest first.</param>
+public sealed record ListApplicationsQuery(string? State = null, int Page = 1, int PageSize = 20, string Sort = "newest");
+
+public sealed record StateCountDto(string State, int Count);
 
 public sealed record ApplicationSummaryDto(
     Guid Id,
@@ -91,5 +94,8 @@ public sealed class ListApplicationsQueryValidator : AbstractValidator<ListAppli
         RuleFor(q => q.Page).GreaterThanOrEqualTo(1);
         RuleFor(q => q.PageSize).InclusiveBetween(1, 100);
         RuleFor(q => q.State).MaximumLength(40);
+        RuleFor(q => q.Sort)
+            .Must(sort => sort is "newest" or "oldest")
+            .WithMessage("Sort must be newest or oldest.");
     }
 }

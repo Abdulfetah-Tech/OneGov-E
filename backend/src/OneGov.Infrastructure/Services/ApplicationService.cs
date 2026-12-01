@@ -85,16 +85,30 @@ public sealed class ApplicationService(
             applications = applications.Where(a => a.State == state);
         }
 
-        var rows =
+        var joined =
             from a in applications
             join s in db.Services on a.ServiceId equals s.Id
-            orderby a.UpdatedAt descending, a.Id descending
-            select new ApplicationSummaryDto(a.Id, a.ReferenceNumber, s.Code, a.State, a.CreatedAt, a.UpdatedAt);
+            select new { a.Id, a.ReferenceNumber, ServiceCode = s.Code, a.State, a.CreatedAt, a.UpdatedAt };
+
+        var rows = query.Sort == "oldest"
+            ? joined.OrderBy(x => x.UpdatedAt).ThenBy(x => x.Id)
+            : joined.OrderByDescending(x => x.UpdatedAt).ThenByDescending(x => x.Id);
 
         var total = await rows.CountAsync(cancellationToken);
-        var items = await rows.Skip((query.Page - 1) * query.PageSize).Take(query.PageSize).ToListAsync(cancellationToken);
+        var items = await rows
+            .Skip((query.Page - 1) * query.PageSize)
+            .Take(query.PageSize)
+            .Select(x => new ApplicationSummaryDto(x.Id, x.ReferenceNumber, x.ServiceCode, x.State, x.CreatedAt, x.UpdatedAt))
+            .ToListAsync(cancellationToken);
         return Result<PagedResult<ApplicationSummaryDto>>.Success(new PagedResult<ApplicationSummaryDto>(items, query.Page, query.PageSize, total));
     }
+
+    public async Task<IReadOnlyList<StateCountDto>> SummaryAsync(CancellationToken cancellationToken) =>
+        await db.Applications.AsNoTracking()
+            .GroupBy(a => a.State)
+            .Select(g => new StateCountDto(g.Key, g.Count()))
+            .OrderBy(c => c.State)
+            .ToListAsync(cancellationToken);
 
     public async Task<Result<ApplicationDetailDto>> GetAsync(Actor actor, Guid id, CancellationToken cancellationToken)
     {
