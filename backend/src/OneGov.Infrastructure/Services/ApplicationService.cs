@@ -103,12 +103,19 @@ public sealed class ApplicationService(
         return Result<PagedResult<ApplicationSummaryDto>>.Success(new PagedResult<ApplicationSummaryDto>(items, query.Page, query.PageSize, total));
     }
 
-    public async Task<IReadOnlyList<StateCountDto>> SummaryAsync(CancellationToken cancellationToken) =>
-        await db.Applications.AsNoTracking()
+    public async Task<IReadOnlyList<StateCountDto>> SummaryAsync(CancellationToken cancellationToken)
+    {
+        // Counted in the database, then shaped and ordered here: ordering a constructor projection after a grouping is not translatable.
+        var rows = await db.Applications.AsNoTracking()
             .GroupBy(a => a.State)
-            .Select(g => new StateCountDto(g.Key, g.Count()))
-            .OrderBy(c => c.State)
+            .Select(g => new { State = g.Key, Count = g.Count() })
             .ToListAsync(cancellationToken);
+
+        return rows
+            .OrderBy(r => r.State, StringComparer.Ordinal)
+            .Select(r => new StateCountDto(r.State, r.Count))
+            .ToList();
+    }
 
     public async Task<Result<ApplicationDetailDto>> GetAsync(Actor actor, Guid id, CancellationToken cancellationToken)
     {

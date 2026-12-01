@@ -23,6 +23,7 @@ const PROFILE: UserProfile = {
   permissions: ['application:submit'],
   mfaEnabled: false,
   agencyId: null,
+  mfaSession: false,
 };
 
 const failure = (status: number, type?: string): Observable<never> =>
