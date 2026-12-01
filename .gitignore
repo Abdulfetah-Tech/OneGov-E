@@ -12,3 +12,5 @@ coverage/
 .env.*
 !.env.example
 *.log
+domain-output.txt
+test-output.txt
