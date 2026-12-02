@@ -14,3 +14,5 @@ coverage/
 *.log
 domain-output.txt
 test-output.txt
+domain-output.txt
+test-output.txt
