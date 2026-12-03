@@ -36,7 +36,7 @@ jobs:
       - run: npm ci
       - run: npm run i18n:check
       - run: npm run build
-      - run: npm test
+      - run: npm test -- --no-watch
 
   docker:
     runs-on: ubuntu-latest
