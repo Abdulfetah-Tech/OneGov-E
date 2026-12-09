@@ -9,6 +9,7 @@ using OneGov.Application.Audit;
 using OneGov.Application.Identity;
 using OneGov.Application.Notifications;
 using OneGov.Application.Registry;
+using OneGov.Application.Staff;
 using OneGov.Infrastructure.Identity;
 using OneGov.Infrastructure.Persistence;
 using OneGov.Infrastructure.Services;
@@ -58,6 +59,7 @@ public static class DependencyInjection
         services.AddScoped<IApplicationService, ApplicationService>();
         services.AddScoped<INotificationService, NotificationService>();
         services.AddScoped<IDocumentService, DocumentService>();
+        services.AddScoped<IStaffAdminService, StaffAdminService>();
 
         // Uploaded files live below Documents:RootPath (default data/documents next to the app). Resolved lazily so overrides apply.
         services.AddSingleton<IDocumentStore>(provider =>

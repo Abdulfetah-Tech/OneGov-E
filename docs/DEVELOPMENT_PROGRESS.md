@@ -70,6 +70,14 @@ Browser side of the workbench (written, not yet run): a Workbench link for staff
 review, waiting for documents, ready for decision) with counts, a notice explaining why the queue is empty when the sign-in had no second
 factor, and the application list with a sort choice (oldest first by default for staff) and how long each case has waited.
 
+## Phase 6b: staff management (written, not yet compiled)
+`/api/v1/admin`: list staff, find a registered person by exact email, give or take away a staff role, disable or enable an account.
+Needs `user:manage` and so a second-factor sign-in. Platform administrators manage everyone; agency administrators manage the officers
+and approvers of their own agency. Rules (all tested): nobody changes their own role or account; a person holds at most one staff role
+on top of citizen; an agency administrator cannot hand out administrator roles, touch another administrator or reach into another
+agency; every staff role except platform administrator needs an agency. Disabling ends the person's sessions. Changes are audited.
+Role changes reach existing access tokens within their 10-minute life (documented limit). No migration. Browser screens come next.
+
 ## Phase 4c: document upload (written, not yet compiled)
 `/api/v1/applications/{id}/documents`: upload (multipart field `file`), list, download, delete. PDF, PNG and JPEG only, recognised by their
 first bytes rather than the name or the type the browser claims; at most 5 MB each and 10 per application; names are sanitised

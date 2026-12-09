@@ -4,6 +4,7 @@ using OneGov.Application.Applications;
 using OneGov.Application.Documents;
 using OneGov.Application.Identity;
 using OneGov.Application.Notifications;
+using OneGov.Application.Staff;
 using OneGov.Domain.Applications;
 using OneGov.Domain.Common;
 using OneGov.Domain.Identity;
@@ -24,6 +25,8 @@ internal static class ProblemExtensions
             AuthErrors.NotFound => StatusCodes.Status404NotFound,
             ApplicationErrors.NotFound or ApplicationErrors.ServiceNotFound or NotificationErrors.NotFound
                 or DocumentErrors.NotFound => StatusCodes.Status404NotFound,
+            StaffErrors.NotFound => StatusCodes.Status404NotFound,
+            StaffRules.NotAllowed or StaffRules.SelfChange => StatusCodes.Status403Forbidden,
             DocumentErrors.TooLarge => StatusCodes.Status413PayloadTooLarge,
             DocumentErrors.StorageFailed => StatusCodes.Status503ServiceUnavailable,
             ApplicationErrors.Forbidden or WorkflowErrors.Forbidden or ApplicationActorRules.NotApplicant
@@ -52,6 +55,15 @@ internal static class ProblemExtensions
     public static Actor? ToActor(this ClaimsPrincipal user) =>
         user.GetUserId() is { } id
             ? Actor.Create(id, user.FindAll("role").Select(claim => claim.Value), user.HasClaim("amr", "otp"))
+            : null;
+
+    /// <summary>The signed-in person as the staff rules see them: id, roles and agency. Null when the token has no user id.</summary>
+    public static StaffPerson? ToStaffPerson(this ClaimsPrincipal user) =>
+        user.GetUserId() is { } id
+            ? new StaffPerson(
+                id,
+                user.FindAll("role").Select(claim => claim.Value).ToHashSet(StringComparer.Ordinal),
+                Guid.TryParse(user.FindFirst("agency")?.Value, out var agency) ? agency : null)
             : null;
 
     /// <summary>The signed-in user's id from the access token's <c>sub</c> claim.</summary>

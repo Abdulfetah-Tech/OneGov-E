@@ -31,7 +31,7 @@ internal static class TestUsers
     /// code, which staff permissions require. With <paramref name="alsoCitizen"/> they keep the citizen role too.
     /// </summary>
     public static async Task<TestSession> StaffAsync(
-        PostgresApiFixture fixture, string role, Guid agencyId, bool withMfa = true, bool alsoCitizen = false)
+        PostgresApiFixture fixture, string role, Guid? agencyId, bool withMfa = true, bool alsoCitizen = false)
     {
         var (email, userId) = await RegisterAsync(fixture);
 
