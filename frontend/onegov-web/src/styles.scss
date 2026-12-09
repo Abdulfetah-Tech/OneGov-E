@@ -28,6 +28,10 @@ body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Ethiopic', 'Abyssinica SIL', 'Nyala', sans-serif;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 a {
   color: var(--navy);
 }
@@ -385,7 +389,8 @@ textarea {
 }
 
 .card.unread {
-  border-inline-start: 4px solid #1b8a5a;
+  border-color: var(--green);
+  background: #f4faf6;
 }
 
 .documents {
