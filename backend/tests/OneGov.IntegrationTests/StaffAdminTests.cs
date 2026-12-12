@@ -248,6 +248,26 @@ public sealed class StaffAdminTests(PostgresApiFixture fixture)
     }
 
     [Fact]
+    public async Task Platform_administrators_see_every_agency_and_agency_administrators_only_their_own()
+    {
+        var taxAgency = await TestUsers.TaxAgencyAsync(fixture);
+        var platform = await PlatformAdminAsync();
+        var agencyAdmin = await AgencyAdminAsync(taxAgency);
+
+        var all = await Json(await platform.Client.GetAsync($"{Admin}/agencies"));
+        var own = await Json(await agencyAdmin.Client.GetAsync($"{Admin}/agencies"));
+
+        Assert.True(all.GetArrayLength() >= 2);
+        Assert.Contains(taxAgency, all.EnumerateArray().Select(a => a.GetProperty("id").GetGuid()));
+        Assert.All(all.EnumerateArray(), a =>
+        {
+            Assert.False(string.IsNullOrWhiteSpace(a.GetProperty("code").GetString()));
+            Assert.False(string.IsNullOrWhiteSpace(a.GetProperty("name").GetProperty("en").GetString()));
+        });
+        Assert.Equal(taxAgency, Assert.Single(own.EnumerateArray()).GetProperty("id").GetGuid());
+    }
+
+    [Fact]
     public async Task Accounts_outside_ones_reach_and_ones_own_account_cannot_be_disabled()
     {
         var taxAgency = await TestUsers.TaxAgencyAsync(fixture);

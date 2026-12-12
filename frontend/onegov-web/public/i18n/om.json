@@ -140,7 +140,14 @@
     "doc_too_large": "Faayiliin kun baay'ee guddaa dha. Daangaan 5 MB dha.",
     "doc_limit_reached": "Iyyannoon tokko hanga sanada 10 qabaachuu danda'a.",
     "doc_not_found": "Sanadni hin argamne.",
-    "doc_storage_failed": "Faayilicha olkaa'uun hin danda'amne. Maaloo irra deebi'aa yaalaa."
+    "doc_storage_failed": "Faayilicha olkaa'uun hin danda'amne. Maaloo irra deebi'aa yaalaa.",
+    "staff_not_allowed": "Kana gochuuf hayyama hin qabdu.",
+    "staff_self_change": "Gahee ykn akkaawuntii of keessanii jijjiiruu hin dandeessan.",
+    "staff_invalid_role": "Kun gahee hojjetaa miti.",
+    "staff_agency_required": "Gaheen kun dhaabbata barbaada.",
+    "staff_agency_not_found": "Dhaabbatichi hin argamne.",
+    "staff_not_found": "Namni akkasii hin jiru.",
+    "staff_invalid_request": "Gaaffiin sirrii miti."
   },
   "nationalId": {
     "button": "ID Biyyaalessaa Fayidaadhaan seeni",
@@ -271,5 +278,34 @@
       "documents_requested": "Sanada eegaa jira",
       "identity_verified": "Murtiif qophaa'eera"
     }
+  }
+,
+  "admin": {
+    "nav": "Hojjettoota",
+    "title": "To'annoo hojjettootaa",
+    "findTitle": "Nama barbaadi",
+    "emailLabel": "Teessoo imeelii nama galmaa'eef",
+    "emailHint": "Namoonni dura galmaa'uu qabu. Itti aansuun asitti gahee hojjetaa kennuu dandeessu.",
+    "find": "Barbaadi",
+    "notFound": "Namni teessoo imeelii kanaan galmaa'e hin jiru.",
+    "managing": "To'achaa jira",
+    "currentRole": "Gahee ammaa",
+    "noRole": "Gaheen hojjetaa hin jiru (lammii)",
+    "roleLabel": "Gahee hojjetaa",
+    "agencyLabel": "Dhaabbata",
+    "chooseAgency": "— dhaabbata filadhu —",
+    "save": "Olkaa'i",
+    "removeRole": "Gahee hojjetaa balleessi",
+    "disable": "Akkaawuntii dhorki",
+    "enable": "Akkaawuntii banii",
+    "activeYes": "Hojii irra jira",
+    "activeNo": "Dhorkameera",
+    "mfaOn": "Mirkaneessi sadarkaa lama banameera",
+    "mfaOff": "Mirkaneessi sadarkaa lama hin qophaa'ne",
+    "listTitle": "Hojjettoota",
+    "listEmpty": "Ammaaf hojjetaan hin jiru.",
+    "manage": "To'adhu",
+    "saved": "Olkaa'ameera.",
+    "roleNote": "Jijjiiramni gaheen namoota duraan seenaniif daqiiqaa 10 keessatti ni gaha."
   }
 }

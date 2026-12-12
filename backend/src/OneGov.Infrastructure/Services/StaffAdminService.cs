@@ -1,6 +1,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using OneGov.Application.Applications;
 using OneGov.Application.Audit;
 using OneGov.Application.Staff;
 using OneGov.Domain.Common;
@@ -42,6 +43,27 @@ public sealed class StaffAdminService(
         var rows = await query.OrderBy(x => x.Email).ToListAsync(cancellationToken);
         return rows
             .Select(x => new StaffMemberDto(x.Id, x.Email ?? string.Empty, x.DisplayName, x.Role, x.AgencyId, x.IsActive, x.TwoFactorEnabled))
+            .ToList();
+    }
+
+    public async Task<IReadOnlyList<AgencyDto>> ListAgenciesAsync(StaffPerson actor, CancellationToken cancellationToken)
+    {
+        var platform = actor.Roles.Contains(Roles.PlatformAdmin);
+        if (!platform && (actor.AgencyId is null || !actor.Roles.Contains(Roles.AgencyAdmin)))
+        {
+            return [];
+        }
+
+        var query = db.Agencies.AsNoTracking();
+        if (!platform)
+        {
+            var own = actor.AgencyId;
+            query = query.Where(a => a.Id == own);
+        }
+
+        var agencies = await query.OrderBy(a => a.Code).ToListAsync(cancellationToken);
+        return agencies
+            .Select(a => new AgencyDto(a.Id, a.Code, new LocalizedTextDto(a.Name.En, a.Name.Get("am"), a.Name.Get("om"))))
             .ToList();
     }
 

@@ -38,6 +38,11 @@ export const routes: Routes = [
           import('./features/auth/national-id-callback.page').then((m) => m.NationalIdCallbackPage),
       },
       {
+        path: 'admin/staff',
+        canActivate: [permissionGuard('user:manage')],
+        loadComponent: () => import('./features/admin/staff-admin.page').then((m) => m.StaffAdminPage),
+      },
+      {
         path: 'staff',
         canActivate: [permissionGuard('application:read_agency')],
         loadComponent: () => import('./features/staff/workbench.page').then((m) => m.WorkbenchPage),

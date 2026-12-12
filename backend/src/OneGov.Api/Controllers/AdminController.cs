@@ -24,6 +24,12 @@ public sealed class AdminController(IStaffAdminService staff) : ControllerBase
     public async Task<IActionResult> List(CancellationToken cancellationToken) =>
         User.ToStaffPerson() is { } actor ? Ok(await staff.ListAsync(actor, cancellationToken)) : Unauthorized();
 
+    /// <summary>The agencies the caller may assign people to.</summary>
+    [HttpGet("agencies")]
+    [ProducesResponseType<IReadOnlyList<AgencyDto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Agencies(CancellationToken cancellationToken) =>
+        User.ToStaffPerson() is { } actor ? Ok(await staff.ListAgenciesAsync(actor, cancellationToken)) : Unauthorized();
+
     /// <summary>Finds a registered person by exact email, to give them a staff role.</summary>
     [HttpGet("users/lookup")]
     [ProducesResponseType<StaffMemberDto>(StatusCodes.Status200OK)]

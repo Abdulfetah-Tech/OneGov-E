@@ -52,7 +52,7 @@ export function problemCode(error: unknown): string {
     return 'document.too_large';
   }
   const type: unknown = error.error?.type;
-  return typeof type === 'string' && /^(identity|application|workflow|document)\./.test(type) ? type : 'unknown';
+  return typeof type === 'string' && /^(identity|application|workflow|document|staff)\./.test(type) ? type : 'unknown';
 }
 
 const APPLICATION_CODES = new Set([
@@ -70,6 +70,16 @@ const APPLICATION_CODES = new Set([
 
 const DOCUMENT_CODES = new Set(['invalid_file', 'too_large', 'limit_reached', 'not_found', 'storage_failed']);
 
+const STAFF_CODES = new Set([
+  'not_allowed',
+  'self_change',
+  'invalid_role',
+  'agency_required',
+  'agency_not_found',
+  'not_found',
+  'invalid_request',
+]);
+
 const WORKFLOW_CODES = new Set(['forbidden', 'invalid_state', 'unknown_transition', 'note_required']);
 
 /** Translation key for an error code. Anything not recognised falls back to the generic message. */
@@ -77,6 +87,10 @@ export function errorKey(code: string): string {
   if (code.startsWith('application.')) {
     const name = code.slice('application.'.length);
     return APPLICATION_CODES.has(name) ? `error.app_${name}` : 'error.unknown';
+  }
+  if (code.startsWith('staff.')) {
+    const name = code.slice('staff.'.length);
+    return STAFF_CODES.has(name) ? `error.staff_${name}` : 'error.unknown';
   }
   if (code.startsWith('document.')) {
     const name = code.slice('document.'.length);

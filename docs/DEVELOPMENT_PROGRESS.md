@@ -76,7 +76,8 @@ Needs `user:manage` and so a second-factor sign-in. Platform administrators mana
 and approvers of their own agency. Rules (all tested): nobody changes their own role or account; a person holds at most one staff role
 on top of citizen; an agency administrator cannot hand out administrator roles, touch another administrator or reach into another
 agency; every staff role except platform administrator needs an agency. Disabling ends the person's sessions. Changes are audited.
-Role changes reach existing access tokens within their 10-minute life (documented limit). No migration. Browser screens come next.
+Role changes reach existing access tokens within their 10-minute life (documented limit). No migration. Also `GET /api/v1/admin/agencies` (all agencies for a platform administrator, only their own for an agency administrator).
+Browser side (written, not yet run): a Staff page, shown to administrators, to find a registered person by email, give or remove a staff role (with an agency choice for platform administrators), disable or enable the account, and see the staff list.
 
 ## Phase 4c: document upload (written, not yet compiled)
 `/api/v1/applications/{id}/documents`: upload (multipart field `file`), list, download, delete. PDF, PNG and JPEG only, recognised by their

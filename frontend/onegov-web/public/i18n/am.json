@@ -140,7 +140,14 @@
     "doc_too_large": "ፋይሉ በጣም ትልቅ ነው። ገደቡ 5 ሜባ ነው።",
     "doc_limit_reached": "አንድ ማመልከቻ ቢበዛ 10 ሰነዶች ሊኖሩት ይችላል።",
     "doc_not_found": "ሰነዱ አልተገኘም።",
-    "doc_storage_failed": "ፋይሉን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
+    "doc_storage_failed": "ፋይሉን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "staff_not_allowed": "ይህን ለማድረግ ፈቃድ የለዎትም።",
+    "staff_self_change": "የራስዎን ሚና ወይም መለያ መቀየር አይችሉም።",
+    "staff_invalid_role": "ይህ የሠራተኛ ሚና አይደለም።",
+    "staff_agency_required": "ይህ ሚና ተቋም ያስፈልገዋል።",
+    "staff_agency_not_found": "ተቋሙ አልተገኘም።",
+    "staff_not_found": "እንዲህ ያለ ሰው የለም።",
+    "staff_invalid_request": "ጥያቄው ትክክል አይደለም።"
   },
   "nationalId": {
     "button": "በፋይዳ ብሔራዊ መታወቂያ ግባ",
@@ -271,5 +278,34 @@
       "documents_requested": "ሰነዶችን በመጠባበቅ ላይ",
       "identity_verified": "ለውሳኔ ዝግጁ"
     }
+  }
+,
+  "admin": {
+    "nav": "ሠራተኞች",
+    "title": "የሠራተኞች አስተዳደር",
+    "findTitle": "ሰው ፈልግ",
+    "emailLabel": "የተመዘገበ ሰው የኢሜይል አድራሻ",
+    "emailHint": "ሰዎች መጀመሪያ መመዝገብ አለባቸው። ከዚያ እዚህ የሠራተኛ ሚና መስጠት ይችላሉ።",
+    "find": "ፈልግ",
+    "notFound": "በዚህ የኢሜይል አድራሻ የተመዘገበ ሰው የለም።",
+    "managing": "በማስተዳደር ላይ",
+    "currentRole": "አሁን ያለው ሚና",
+    "noRole": "የሠራተኛ ሚና የለም (ዜጋ)",
+    "roleLabel": "የሠራተኛ ሚና",
+    "agencyLabel": "ተቋም",
+    "chooseAgency": "— ተቋም ይምረጡ —",
+    "save": "አስቀምጥ",
+    "removeRole": "የሠራተኛ ሚናን አስወግድ",
+    "disable": "መለያውን አሰናክል",
+    "enable": "መለያውን አንቃ",
+    "activeYes": "ንቁ",
+    "activeNo": "ታግዷል",
+    "mfaOn": "ባለ ሁለት ደረጃ ማረጋገጫ በርቷል",
+    "mfaOff": "ባለ ሁለት ደረጃ ማረጋገጫ አልተዘጋጀም",
+    "listTitle": "ሠራተኞች",
+    "listEmpty": "እስካሁን ሠራተኛ የለም።",
+    "manage": "አስተዳድር",
+    "saved": "ተቀምጧል።",
+    "roleNote": "የሚና ለውጥ ቀድሞ ለገቡ ሰዎች በ10 ደቂቃ ውስጥ ይደርሳል።"
   }
 }

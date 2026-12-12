@@ -140,7 +140,14 @@
     "doc_too_large": "The file is too large. The limit is 5 MB.",
     "doc_limit_reached": "An application can have at most 10 documents.",
     "doc_not_found": "The document was not found.",
-    "doc_storage_failed": "The file could not be stored. Please try again."
+    "doc_storage_failed": "The file could not be stored. Please try again.",
+    "staff_not_allowed": "You are not allowed to do that.",
+    "staff_self_change": "You cannot change your own role or account.",
+    "staff_invalid_role": "That is not a staff role.",
+    "staff_agency_required": "This role needs an agency.",
+    "staff_agency_not_found": "That agency does not exist.",
+    "staff_not_found": "No such person.",
+    "staff_invalid_request": "The request is not valid."
   },
   "nationalId": {
     "button": "Sign in with Fayda national ID",
@@ -271,5 +278,34 @@
       "documents_requested": "Waiting for documents",
       "identity_verified": "Ready for decision"
     }
+  }
+,
+  "admin": {
+    "nav": "Staff",
+    "title": "Staff management",
+    "findTitle": "Find a person",
+    "emailLabel": "Email address of a registered person",
+    "emailHint": "People must register first. Then you can give them a staff role here.",
+    "find": "Find",
+    "notFound": "No registered person has that email address.",
+    "managing": "Managing",
+    "currentRole": "Current role",
+    "noRole": "No staff role (citizen)",
+    "roleLabel": "Staff role",
+    "agencyLabel": "Agency",
+    "chooseAgency": "— choose an agency —",
+    "save": "Save",
+    "removeRole": "Remove staff role",
+    "disable": "Disable account",
+    "enable": "Enable account",
+    "activeYes": "Active",
+    "activeNo": "Disabled",
+    "mfaOn": "Two-step verification on",
+    "mfaOff": "Two-step verification not set up",
+    "listTitle": "Staff",
+    "listEmpty": "There are no staff yet.",
+    "manage": "Manage",
+    "saved": "Saved.",
+    "roleNote": "A role change reaches people who are already signed in within about 10 minutes."
   }
 }

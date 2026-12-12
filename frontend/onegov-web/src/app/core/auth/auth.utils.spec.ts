@@ -42,6 +42,10 @@ describe('problemCode', () => {
     expect(problemCode(new HttpErrorResponse({ status: 413 }))).toBe('document.too_large');
   });
 
+  it('reads staff error types', () => {
+    expect(problemCode(new HttpErrorResponse({ status: 403, error: { type: 'staff.not_allowed' } }))).toBe('staff.not_allowed');
+  });
+
   it('is unknown for anything else', () => {
     expect(problemCode(new HttpErrorResponse({ status: 500, error: 'boom' }))).toBe('unknown');
     expect(problemCode(new HttpErrorResponse({ status: 400, error: { type: 'something-else' } }))).toBe('unknown');
@@ -71,6 +75,9 @@ describe('errorKey', () => {
     expect(errorKey('workflow.invalid_state')).toBe('error.workflow_invalid_state');
     expect(errorKey('document.invalid_file')).toBe('error.doc_invalid_file');
     expect(errorKey('document.too_large')).toBe('error.doc_too_large');
+    expect(errorKey('staff.not_allowed')).toBe('error.staff_not_allowed');
+    expect(errorKey('staff.self_change')).toBe('error.staff_self_change');
+    expect(errorKey('staff.something_new')).toBe('error.unknown');
   });
 
   it('uses the generic message for unknown codes', () => {
