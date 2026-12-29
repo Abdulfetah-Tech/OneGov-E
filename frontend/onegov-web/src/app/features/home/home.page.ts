@@ -8,20 +8,22 @@ import { I18nService } from '../../core/i18n/i18n.service';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="hero">
-      <h1>{{ i18n.t('home.title') }}</h1>
-      <p class="lead">{{ i18n.t('home.lead') }}</p>
-      <a class="button" routerLink="/services">{{ i18n.t('home.cta') }}</a>
-    </section>
+    <section class="home">
+      <div class="hero">
+        <h1>{{ i18n.t('home.title') }}</h1>
+        <p class="lead">{{ i18n.t('home.lead') }}</p>
+        <a class="button" routerLink="/services">{{ i18n.t('home.cta') }}</a>
+      </div>
 
-    <section class="card" aria-labelledby="today-heading">
-      <h2 id="today-heading">{{ i18n.t('home.today') }}</h2>
-      <p>
-        <strong>{{ i18n.t('home.ethiopianCalendar') }}:</strong> {{ ethiopian() }}
-      </p>
-      <p>
-        <strong>{{ i18n.t('home.gregorianCalendar') }}:</strong> {{ gregorian() }}
-      </p>
+      <aside class="card today-card" aria-labelledby="today-heading">
+        <h2 id="today-heading">{{ i18n.t('home.today') }}</h2>
+        <p>
+          <strong>{{ i18n.t('home.ethiopianCalendar') }}:</strong> {{ ethiopian() }}
+        </p>
+        <p>
+          <strong>{{ i18n.t('home.gregorianCalendar') }}:</strong> {{ gregorian() }}
+        </p>
+      </aside>
     </section>
   `,
 })
