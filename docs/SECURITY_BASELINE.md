@@ -10,6 +10,8 @@ Status of each control. "Planned" items are not implemented yet and must not be 
 | Security headers on all responses (nosniff, frame deny, referrer, permissions policy; CSP outside Development) | done |
 | CORS allow-list from configuration | done |
 | Rate limiting per client IP (needs forwarded headers behind a proxy) | done |
+| Forwarded-header opt-in behind a reverse proxy | done |
+| HSTS outside Development | done |
 | Audit entries append-only in the app and tamper-evident (hash chain, verified) | done |
 | No secrets in Git; connection string via user-secrets / environment | done |
 | Local accounts: PBKDF2 hashing, length-based password policy (min 10), lockout after 5 failures for 15 min | implemented in slice A, awaiting local verification |

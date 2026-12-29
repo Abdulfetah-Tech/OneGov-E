@@ -90,7 +90,7 @@ async function signInStaff(page, email, sharedKey) {
   await page.goto(`${baseUrl}/sign-in`);
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password').fill(developmentPassword);
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   const code = page.getByLabel('Verification code');
   try {
     await code.waitFor({ timeout: 5000 });
@@ -99,7 +99,7 @@ async function signInStaff(page, email, sharedKey) {
     throw new Error(`MFA challenge did not appear on ${page.url()}; message: ${message ?? 'none'}`);
   }
   await code.fill(totp(sharedKey));
-  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await page.getByRole('link', { name: 'Workbench' }).waitFor();
 }
 
