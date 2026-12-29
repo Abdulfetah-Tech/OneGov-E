@@ -1,6 +1,7 @@
 using System.Threading.RateLimiting;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using OneGov.Api.Health;
 using OneGov.Api.Middleware;
@@ -91,6 +92,20 @@ var app = builder.Build();
 // Fail fast on a missing or weak signing key instead of on the first sign-in.
 _ = app.Services.GetRequiredService<JwtOptions>();
 _ = app.Services.GetRequiredService<OneGov.Application.Identity.INationalIdProvider>();
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
+if (builder.Configuration.GetValue<bool>("ASPNETCORE_FORWARDEDHEADERS_ENABLED"))
+{
+    app.UseForwardedHeaders(new ForwardedHeadersOptions
+    {
+        ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+        ForwardLimit = 1,
+    });
+}
 
 app.UseExceptionHandler();
 app.Use(async (context, next) =>

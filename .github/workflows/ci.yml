@@ -38,6 +38,46 @@ jobs:
       - run: npm run build
       - run: npm test -- --no-watch
 
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_DB: onegov
+      POSTGRES_USER: onegov
+      POSTGRES_PASSWORD: onegov-e2e-local-only
+      POSTGRES_PORT: 15433
+      API_PORT: 15080
+      WEB_PORT: 18080
+      RATE_LIMITING_AUTH_PERMIT_LIMIT: 100
+      ONEGOV_BASE_URL: http://127.0.0.1:18080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/onegov-web/package-lock.json
+      - run: npm ci
+        working-directory: frontend/onegov-web
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend/onegov-web
+      - name: Start the isolated demo stack
+        run: docker compose up -d --build
+      - name: Wait for the API
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:18080/health/ready > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - run: npm run test:e2e
+        working-directory: frontend/onegov-web
+      - name: Stop the isolated demo stack
+        if: always()
+        run: docker compose down --volumes --remove-orphans
+
   docker:
     runs-on: ubuntu-latest
     steps:

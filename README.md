@@ -3,8 +3,8 @@
 A unified e-government platform prototype for Ethiopia: one place to find government services, understand their
 requirements and follow applications, in English, Amharic and Afaan Oromo.
 
-> **Status: foundation verified (Phase 2); identity in progress (Phase 3, slice A).** Everything uses sample data. Nothing is connected to a real government system,
-> real tax rules or the real national ID. See `docs/ROADMAP.md` for what exists and what is planned.
+> **Status: full local MVP verified.** Everything uses sample data. Nothing is connected to a real government system,
+> real tax rules or the real national ID. See `docs/ROADMAP.md` for what exists and what remains.
 
 **Stack:** .NET 10 (ASP.NET Core, EF Core), PostgreSQL 16, Angular, Docker. Modular monolith with extractable module boundaries
 (ADR 0001).
@@ -15,9 +15,13 @@ requirements and follow applications, in English, Amharic and Afaan Oromo.
 - Domain core, fully unit-tested: configurable **workflow engine**, **hash-chained audit log**, **Ethiopian calendar** conversion
 - PostgreSQL persistence with soft delete, audit timestamps and optimistic concurrency
 - Health checks, structured logging, problem-details errors, rate limiting, security headers, OpenAPI
-- Angular app shell: home, service directory, service detail, language switcher, accessible layout
+- Angular app shell: home, service directory, applications, workbench, staff admin, notifications, language switcher
+- Local identity, TOTP MFA, refresh-token rotation, agency scoping, staff role management
+- Structured application forms and secure document upload/download
+- Docker images and full-stack browser E2E coverage
 
-Not built yet: national-ID (Fayda) sign-in, agency data isolation, applications and documents, notifications, officer/admin areas, AI assistant (see roadmap).
+Not production-ready: real Fayda/OIDC onboarding, official rules, malware scanning, encrypted object storage,
+email/SMS delivery, production hosting/data residency, load testing and native translation review.
 
 ## Quick start (Windows PowerShell, from the repository root)
 

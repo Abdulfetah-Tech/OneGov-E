@@ -1,5 +1,18 @@
 # Development progress
 
+## Verified local MVP (2026-12-29)
+- Solution build succeeds with 0 warnings and 0 errors.
+- Domain tests: 159 passed.
+- Integration tests: 110 passed.
+- Angular unit tests: 57 passed across 7 files.
+- Angular production build succeeds.
+- Translation key check passes; Amharic and Afaan Oromo remain machine-draft.
+- Docker API, web and PostgreSQL images start; full-stack browser E2E passes citizen submission,
+  MFA staff review and approval.
+- Remaining work is production integration and operations: real identity/provider onboarding,
+  official rules, malware scanning, encrypted object storage, email/SMS delivery, hosting,
+  native translation review and load testing.
+
 ## Phase 2: Foundation (delivered 2026-11-15)
 Verified locally on 2026-11-19: build succeeds, 55 domain tests and 13 integration tests pass, the migration exists, the Angular app
 builds and its 10 tests pass, and both Docker images build.
